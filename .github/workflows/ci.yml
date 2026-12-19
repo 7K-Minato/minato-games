@@ -18,7 +18,7 @@ jobs:
     outputs:
       games: ${{ steps.discover.outputs.games }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - id: discover
         run: |
           games=$(find games -maxdepth 1 -mindepth 1 -type d -printf '%f\n' | jq -R -s -c 'split("\n")[:-1]')
@@ -32,7 +32,7 @@ jobs:
         game: ${{ fromJSON(needs.discover.outputs.games) }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Setup Helm
         uses: azure/setup-helm@v5
         with:
@@ -53,9 +53,9 @@ jobs:
         game: ${{ fromJSON(needs.discover.outputs.games) }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Setup Go
-        uses: actions/setup-go@v6
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
         with:
           go-version-file: go.mod
       - name: Download Go modules
@@ -69,7 +69,7 @@ jobs:
       - name: Run tests
         run: go test ./games/${{ matrix.game }}/agent/...
       - name: Lint agent
-        uses: golangci/golangci-lint-action@v9
+        uses: golangci/golangci-lint-action@7ea8a6a1a5d2fe712d3dd4b2c555144a110eb5b6 # v10.0.0
         with:
           version: v2.12
           working-directory: .
@@ -82,7 +82,7 @@ jobs:
         game: ${{ fromJSON(needs.discover.outputs.games) }}
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Setup yq
         uses: frenck/action-setup-yq@v1
       - name: Validate GameProfile YAMLs
